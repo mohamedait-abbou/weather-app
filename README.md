@@ -1,65 +1,63 @@
 # Weather App
 
-A simple web application that displays weather information for any city using the OpenWeatherMap API.
+A small browser app that shows current weather conditions for a city. It uses
+the OpenWeatherMap API and plain HTML, CSS, and JavaScript, with no build step.
 
-## Features
+## Run it
 
-- Search for weather by city name
-- Display current temperature, weather description, humidity, and wind speed
-- Clean, responsive UI with light/dark mode support
-- Built with vanilla HTML, CSS, and JavaScript
+1. Create a free API key at [OpenWeatherMap](https://home.openweathermap.org/api_keys).
+2. Copy the example config and add the key:
 
-## Project Structure
-
-```
-├── index.html          # Main application page with UI and embedded JavaScript
-├── style.css           # Stylesheet for custom styling
-├── app.js              # Front-end logic and weather API interactions
-├── app-structure.html  # Visual project structure overview page
-└── README.md           # This file - setup and usage documentation
+```bash
+cp config.example.js config.js
 ```
 
-## Setup
+```js
+window.WEATHER_API_KEY = "your_key_here";
+```
 
-1. **Get an API Key**: Sign up for a free API key at [OpenWeatherMap](https://openweathermap.org/api)
+3. Serve the folder:
 
-2. **Configure the API Key**: 
-   - Open `index.html`
-   - Replace `YOUR_API_KEY` in the fetch URL (line 52) with your actual OpenWeatherMap API key
+```bash
+python3 -m http.server 8000
+```
 
-3. **Run the Application**:
-   - Simply open `index.html` in your web browser
-   - Or use a local development server:
-     ```bash
-     # Using Python 3
-     python -m http.server 8000
-     
-     # Using Node.js (npx)
-     npx serve
-     ```
+Open <http://localhost:8000>. Opening `index.html` directly also works, but a
+local server is closer to a normal deployment.
 
-## Usage
+## What it shows
 
-1. Enter a city name in the input field
-2. Click "Get Weather" or press Enter
-3. View the current weather information including:
-   - City name
-   - Temperature (in Kelvin)
-   - Weather description
-   - Humidity percentage
-   - Wind speed (m/s)
+- City and country
+- Current temperature and feels-like temperature
+- Weather description and icon
+- Humidity
+- Wind speed in km/h
+- A clear error message for unknown cities or API problems
 
-## Technologies Used
+The layout follows the system light/dark preference and adapts to small screens.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- OpenWeatherMap API
+## API key note
 
-## Browser Support
+This is a client-side app, so the key is visible in the browser. That is fine for
+a personal demo with a restricted key. For a public deployment, proxy the request
+through a small server so the key stays private.
 
-Works on all modern browsers including Chrome, Firefox, Safari, and Edge.
+## Files
 
-## License
+```text
+index.html          page markup
+style.css           layout and light/dark styles
+app.js              API request and DOM updates
+config.example.js   API key template
+app-structure.html  a static map of the project files
+```
 
-MIT License
+## Limits
+
+- No geolocation or city autocomplete.
+- No forecast, only current conditions.
+- No automated tests.
+- The API is called directly from the browser.
+
+This project was built as a JavaScript/API exercise, not as a production weather
+service.

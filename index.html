@@ -1,65 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Weather App</title>
-    <style>
-        .container {
-            width: 50%;
-            margin: 0 auto;
-            padding: 20px;
-            border: 1px solid #ccc;
-        }
-        input[type="text"] {
-            width: 100%;
-            padding: 5px;
-        }
-        #weather-info {
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Weather App</h1>
-        <form id="weather-form">
-            <input type="text" id="city-input" placeholder="Enter a city...">
-            <button type="submit">Get Weather</button>
-        </form>
-        <div id="weather-info">
-            <h2 id="city"></h2>
-            <p id="temperature"></p>
-            <p id="description"></p>
-            <p id="humidity"></p>
-            <p id="wind"></p>
+  <main class="weather-card">
+    <header>
+      <p class="eyebrow">OpenWeatherMap</p>
+      <h1>Weather</h1>
+      <p class="intro">Current conditions for any city.</p>
+    </header>
+
+    <form id="weather-form">
+      <label for="city-input">City</label>
+      <div class="search-row">
+        <input id="city-input" name="city" type="search" placeholder="Marrakech" autocomplete="address-level2" required>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section id="weather-result" class="result" hidden>
+      <div class="result-heading">
+        <div>
+          <h2 id="city"></h2>
+          <p id="description" class="description"></p>
         </div>
-    </div>
+        <img id="weather-icon" src="" alt="" width="72" height="72">
+      </div>
+      <p class="temperature"><span id="temperature"></span><span class="unit">°C</span></p>
+      <dl class="details">
+        <div>
+          <dt>Feels like</dt>
+          <dd id="feels-like"></dd>
+        </div>
+        <div>
+          <dt>Humidity</dt>
+          <dd id="humidity"></dd>
+        </div>
+        <div>
+          <dt>Wind</dt>
+          <dd id="wind"></dd>
+        </div>
+      </dl>
+    </section>
 
-    <script>
-        const form = document.getElementById('weather-form');
-        const cityInput = document.getElementById('city-input');
-        const cityElement = document.getElementById('city');
-        const temperatureElement = document.getElementById('temperature');
-        const descriptionElement = document.getElementById('description');
-        const humidityElement = document.getElementById('humidity');
-        const windElement = document.getElementById('wind');
+    <footer>
+      Data from <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">OpenWeatherMap</a>.
+    </footer>
+  </main>
 
-        form.addEventListener('submit', getWeather);
-
-        function getWeather(e) {
-            e.preventDefault();
-            const city = cityInput.value;
-
-            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=YOUR_API_KEY`)
-                .then(response => response.json())
-                .then(data => {
-                    cityElement.innerText = data.name;
-                    temperatureElement.innerText = `${data.main.temp} K`;
-                    descriptionElement.innerText = data.weather[0].description;
-                    humidityElement.innerText = `${data.main.humidity}%`;
-                    windElement.innerText = `${data.wind.speed} m/s`;
-                })
-                .catch(error => console.log(error));
-        }
-    </script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
